@@ -15,95 +15,117 @@
         .animate-bounce.delay-150 {
             animation-delay: 150ms;
         }
+        
+        /* Auto responsive untuk semua ukuran layar */
+        .responsive-container {
+            min-height: 100vh;
+            min-height: 100dvh; /* Dynamic viewport height untuk mobile */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+        
+        /* Breakpoints untuk berbagai ukuran HP */
+        @media (max-width: 320px) {
+            /* HP kecil (iPhone SE, dll) */
+            .responsive-container {
+                padding: 0.5rem;
+            }
+        }
+        
+        @media (min-width: 321px) and (max-width: 480px) {
+            /* HP sedang */
+            .responsive-container {
+                padding: 1rem;
+            }
+        }
+        
+        @media (min-width: 481px) and (max-width: 768px) {
+            /* HP besar / tablet kecil */
+            .responsive-container {
+                padding: 1.5rem;
+            }
+        }
+        
+        @media (min-width: 769px) {
+            /* Desktop */
+            .responsive-container {
+                padding: 2rem;
+            }
+        }
+        
+        /* Untuk HP dengan aspect ratio tinggi */
+        @media (max-aspect-ratio: 9/16) {
+            .responsive-container {
+                justify-content: flex-start;
+                padding-top: 15vh;
+            }
+        }
     </style>    
+
 </head>
-<body class="bg-white min-h-screen">
-    <div class="max-w-md mx-auto px-6 py-8">
-        <!-- Header -->
-        <div class="flex items-center justify-between mb-12">
-            <div class="flex items-center">
-                <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-                </svg>
-                <h1 class="text-xl font-semibold">Sign In</h1>
-            </div>
-            <button class="text-blue-500 font-medium">Daftar</button>
-        </div>
 
-        <!-- Logo/Animation Area -->
-        <div class="flex justify-center items-center h-48 mb-12">
-            <div class="relative">
-                <!-- Animated dots -->
-                <div class="absolute top-12 left-8 w-4 h-4 bg-purple-400 rounded-full animate-bounce"></div>
-                <div class="absolute top-8 left-16 w-5 h-5 bg-purple-500 rounded-full animate-pulse"></div>
-                <div class="absolute top-16 left-20 w-4 h-4 bg-pink-400 rounded-full animate-bounce delay-150"></div>
-            </div>
-        </div>
+<body class="bg-white">
+    <x-colaborator />
+    
+    <div class="responsive-container">
+        <div class="w-full max-w-sm sm:max-w-md">
+            <x-animation-area />
 
-        <!-- Login Form -->
-        <form action="{{ route('login') }}" method="POST" class="space-y-4">
-            @csrf
-            
-            <!-- Email Input -->
-            <div>
-                <input 
-                    type="email" 
-                    name="email" 
-                    placeholder="Email" 
-                    class="w-full px-4 py-3 bg-gray-100 rounded-xl border-0 focus:outline-none focus:ring-2 focus:ring-purple-500 text-gray-700"
-                    required
-                >
-            </div>
-
-            <!-- Password Input -->
-            <div>
-                <input 
-                    type="password" 
-                    name="password" 
-                    placeholder="Password" 
-                    class="w-full px-4 py-3 bg-gray-100 rounded-xl border-0 focus:outline-none focus:ring-2 focus:ring-purple-500 text-gray-700"
-                    required
-                >
-            </div>
-
-            <!-- Forgot Password & Reset Link -->
-            <div class="text-center space-y-1">
-                <p class="text-gray-400 text-sm">atau</p>
-                <a href="{{ route('password.request') }}" class="text-blue-500 text-sm">Reset akun lain?</a>
-            </div>
-
-            <!-- Login Button -->
-            <button 
-                type="submit" 
-                class="w-full gradient-purple text-white font-semibold py-3 rounded-full hover:opacity-90 transition-opacity mt-6"
-            >
-                Masuk
-            </button>
-
-            <!-- Register Link -->
-            <button 
-                type="button"
-                onclick="window.location.href='{{ route('register') }}'"
-                class="w-full bg-white border-2 border-purple-500 text-purple-500 font-semibold py-3 rounded-full hover:bg-purple-50 transition-colors"
-            >
-                Belum ada akun? Daftar dulu
-            </button>
-        </form>
-
-        <!-- Collaborations Section -->
-        <div class="mt-12">
-            <p class="text-center text-gray-500 text-sm mb-4">Collaborations</p>
-            <div class="flex justify-center space-x-6">
-                <!-- Badge 1 -->
-                <div class="w-12 h-12 rounded-full bg-yellow-400 border-4 border-white shadow-lg flex items-center justify-center">
-                    <span class="text-2xl">🏆</span>
+            <!-- Login Form -->
+            <form action="{{ route('login') }}" method="POST" class="space-y-4 mt-8">
+                @csrf
+                
+                <!-- Email Input -->
+                <div>
+                    <input 
+                        type="email" 
+                        name="email" 
+                        placeholder="Email" 
+                        class="w-full px-4 py-3 bg-gray-100 rounded-xl border-0 focus:outline-none focus:ring-2 focus:ring-purple-500 text-gray-700 text-sm sm:text-base"
+                        required
+                    >
                 </div>
-                <!-- Badge 2 -->
-                <div class="w-12 h-12 rounded-full bg-blue-400 border-4 border-white shadow-lg flex items-center justify-center">
-                    <span class="text-2xl">🎖️</span>
+
+                <!-- Password Input -->
+                <div>
+                    <input 
+                        type="password" 
+                        name="password" 
+                        placeholder="Password" 
+                        class="w-full px-4 py-3 bg-gray-100 rounded-xl border-0 focus:outline-none focus:ring-2 focus:ring-purple-500 text-gray-700 text-sm sm:text-base"
+                        required
+                    >
                 </div>
-            </div>
+
+                <!-- Forgot Password & Reset Link -->
+                <div class="text-center space-y-1">
+                    <p class="text-gray-400 text-xs sm:text-sm">atau</p>
+                    <a href="{{ route('password.request') }}" class="text-blue-500 text-xs sm:text-sm">Reset akun lain?</a>
+                </div>
+
+                <!-- Login Button -->
+                <button 
+                    type="submit" 
+                    class="w-full gradient-purple text-white font-semibold py-3 rounded-full hover:opacity-90 transition-opacity mt-6 text-sm sm:text-base"
+                >
+                    Masuk
+                </button>
+
+                <!-- Register Link -->
+                <button 
+                    type="button"
+                    onclick="window.location.href='{{ route('register') }}'"
+                    class="w-full bg-white border-2 border-purple-500 text-purple-500 font-semibold py-3 rounded-full hover:bg-purple-50 transition-colors text-sm sm:text-base"
+                >
+                    Belum ada akun? Daftar dulu
+                </button>
+            </form>
+
         </div>
-    </div>
+    </div> 
 </body>
+
 </html>
